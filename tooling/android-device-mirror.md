@@ -6,7 +6,7 @@ alwaysApply: false
 
 # Android 真机镜像（scrcpy）
 
-仓库内复用脚本（从 `/Users/flynn/Desktop/rules/scripts` 拷贝）：
+仓库内复用脚本（从 `/Users/flynn/Desktop/rules/tooling/scripts` 拷贝）：
 
 - `scripts/install_scrcpy_macos.sh` — 官方包安装，不依赖 Homebrew
 - `scripts/android_pick_device.sh` — 解析 adb，**优先真机**、其次模拟器
@@ -17,7 +17,7 @@ alwaysApply: false
 
 - 脚本必须放在项目根下 `scripts/`，内部用 `ROOT=.../..` 引用同级脚本。
 - 多台设备时优先非 `emulator-*` 的 serial。
-- VS Code / Cursor Task 见 `vscode/tasks.android-mirror.json`（标签：Install scrcpy / Mirror / Run + mirror）。
+- VS Code / Cursor Task 见 `tooling/vscode/tasks.android-mirror.json`。
 
 ## 禁止
 

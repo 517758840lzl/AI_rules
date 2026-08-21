@@ -1,21 +1,12 @@
 # 平台规则
 
-Android / iOS / 网络层等平台相关约定。
+Android / iOS / 网络混淆。
 
-| 文件 | 说明 |
-|------|------|
-| `android-conventions.md` | minSdk、targetSdk、applicationId |
-| `ios-adaptation-sop.md` | Flutter 项目 iOS 适配 SOP |
-| `api-obfuscation.md` | API path / 字段混淆匹配 |
-| `proguard-rules.pro` | Android ProGuard 模板 |
+| 文件 | 说明 | 新项目 |
+|------|------|--------|
+| `android-conventions.md` | minSdk、targetSdk、applicationId | 必拷，改包名 |
+| `ios-adaptation-sop.md` | Android 项目加 iOS | 计划上 iOS 再拷 |
+| `api-obfuscation.md` | path / json key 混淆 | **仅后端真混淆时拷** |
+| `proguard-rules.pro` | ML Kit R8 keep | 用 ML Kit 打 release 时拷到 android/app |
 
-## 复制到新项目
-
-```bash
-mkdir -p .cursor/rules
-cp /Users/flynn/Desktop/rules/platform/android-conventions.md \
-   /Users/flynn/Desktop/rules/platform/ios-adaptation-sop.md \
-   /Users/flynn/Desktop/rules/platform/api-obfuscation.md \
-  .cursor/rules/
-# proguard 按 Android 工程路径自行拷贝
-```
+`android-conventions.md` 里的 applicationId 是占位符，拷完必改。

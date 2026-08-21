@@ -1,23 +1,28 @@
 ---
-description: Kasa Loan Figma 设计稿与流程索引
+description: 本项目 Figma 文件索引 — 拷到新项目后必须改成真实 fileKey
 alwaysApply: true
 ---
 
-# Figma 设计稿 — Kasa Loan
+# Figma 设计稿（本项目）
 
-- **文件**: Kasa-Loan-加纳-福袋3
-- **fileKey**: `7FnctKnECfso9u5TFATwti`
-- **链接**: https://www.figma.com/design/7FnctKnECfso9u5TFATwti/Kasa-Loan-%E5%8A%A0%E7%BA%B3-%E7%A6%8F%E7%94%B03
-- **主画布 nodeId**: `2:410`（设计稿）
+> 拷到新项目后 **立刻替换** 下面占位符。填错会导致 Agent 画错稿。
 
-URL 中 `node-id=2-410` → MCP 参数 `nodeId: "2:410"`。
+- **文件名**: `<PRODUCT> Figma`
+- **fileKey**: `<REPLACE_FILE_KEY>`
+- **链接**: `https://www.figma.com/design/<REPLACE_FILE_KEY>/...`
+- **设计宽度**: **375**
+- **主画布 nodeId**: `<REPLACE>`（URL 里 `node-id=2-410` → MCP `nodeId: "2:410"`）
 
 ## 流程文档
 
-完整页面清单与 Active Loan 对照见 **`docs/APP_FLOW.md`**（实现 UI 前先读该文件，少重复扫 Figma）。
+页面清单与 nodeId 写在新项目 **`docs/APP_FLOW.md`**。实现 UI 前先读，少重复扫 Figma。
 
 ## MCP 工作流
 
-1. Figma MCP — `get_design_context` / `get_screenshot` / `get_metadata`
-2. 资源导出 PNG @3x 到 `assets/images/<feature>/`；若用 SVG 见 **`.cursor/rules/figma-svg-flutter.mdc`**（必须清洗 `var(--fill-0, …)`）
+1. `get_design_context` / `get_screenshot` / `get_metadata`
+2. PNG @3x → `assets/images/<feature>/`；SVG 见 `figma-svg-flutter.md`（必须清洗 `var(--fill-0, …)`）
 3. 文案写入 `lib/core/l10n/app_strings.dart`
+
+## 旧项目 Figma（不要当本项目用）
+
+Kasa 稿索引在仓库 `project-archives/kasa-figma-design.md`，**不要**拷进新项目 `.cursor/rules/`。

@@ -1,7 +1,7 @@
 ---
 description: Flutter UI 组件库规范 — 分层、命名、必用组件、抽取规则
 globs: lib/shared/widgets/**,lib/**/widgets/**
-alwaysApply: true
+alwaysApply: false
 ---
 
 # 组件库规范

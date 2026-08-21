@@ -1,7 +1,7 @@
 ---
 description: Flutter 页面布局模板 — 四类标准结构、间距、底部安全区、滚动约定
 globs: lib/**/pages/**,lib/features/**/*_page.dart
-alwaysApply: true
+alwaysApply: false
 ---
 
 # 页面布局模板
@@ -151,7 +151,7 @@ else
 
 **适用**：权限声明、部分 onboarding
 
-**完整规格见** `ui/docs-templates/permission-declaration-page.md`
+**完整规格见** 本仓库 `ui/docs-templates/permission-declaration-page.md`
 
 ```
 ┌─────────────────────────────┐

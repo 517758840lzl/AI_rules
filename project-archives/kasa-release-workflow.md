@@ -2,7 +2,7 @@
 
 发版目标：**修问题、上功能，但不改变已验证业务行为**。流程分七阶段，按顺序执行；任一阶段未通过则停止发包。
 
-关联文档：`kasa-project-summary.md`；工程约定见同目录 `project-conventions.md` 等。
+关联文档：`kasa-project-summary.md`；通用工程约定见 `coding/project-conventions.md`。
 
 ---
 

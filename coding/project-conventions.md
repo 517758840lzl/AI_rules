@@ -1,46 +1,48 @@
 ---
-description: Kasa project coding conventions (Dart / Flutter)
+description: Flutter 工程约定 — 依赖钉版本、常量代替 enum、防抖、文案进 AppStrings
 globs: lib/**/*.dart,pubspec.yaml
 alwaysApply: true
 ---
 
-# Kasa 工程约定
+# Flutter 工程约定
 
-## 语言特性
+> 通用规则。包名、品牌、是否混淆 API **按新项目改**，不要沿用旧包名。
 
-- **禁止 `enum`** — 用 `abstract final class` + `static const` 字符串/整型常量代替。
-- 示例：`NetworkMode.real` / `NetworkMode.mock`；`PermissionCheckDialogResult.goToSettings`。
+## 语言
+
+- **禁止 `enum`**：用 `abstract final class` + `static const` 代替。
+- 示例：`NetworkMode.real` / `NetworkMode.mock`。
 
 ## 第三方依赖
 
-- **版本号写死**，禁止 `^` 范围（如 `http: 1.4.0`，不要 `^1.4.0`）。
-- **国外项目**：优先选用海外维护的主流库与 **官方库**（Flutter Team、dart-lang、Google 等），避免国内小众封装。
-- 在 `pubspec.yaml` 每条依赖注释标明：**包名、固定版本、作者/维护方**。
-- HTTP 使用官方 `http` 包，不用 Dio。
-- **能原生实现的尽量原生**：简单能力优先 Flutter SDK / Platform Channel / Android/iOS 原生 API，不为此单独引入三方库。
+- **版本号写死**，禁止 `^`（`http: 1.4.0`，不要 `^1.4.0`）。
+- 优先官方 / 海外主流库（Flutter Team、dart-lang、Google）。
+- `pubspec.yaml` 建议每条注释：包名、固定版本、用途。
+- HTTP：官方 `http`，见 `network.md`。
+- 能用 SDK / Platform Channel 解决的，不为此引入新三方库。
 
 ## 文案
 
-- 全部 UI 文案进 `lib/core/l10n/app_strings.dart`（见 app-strings 规则）。
-- 只保留一种语言；暂无英文时用中文。
-- Widget / Page / Provider 中禁止硬编码用户可见字符串。
+- 全部用户可见文字进 `lib/core/l10n/app_strings.dart`（见 `app-strings.md`）。
+- 只保留一种产品语言（以 Figma / 市场为准）。
+- Widget / Page / Controller 禁止硬编码用户可见字符串。
 
 ## 点击防抖
 
-- 交互按钮使用 [TapGuard]（默认 **1 秒**内忽略重复点击，异步未完成时加锁）。
-- 优先用 [GuardedInkWell] / [GuardedTap]；主 CTA 已在 [KasaPrimaryButton] 内置。
-
-## 注释与文档
-
-- **禁止在仓库内出现 `PeakLoan` 名称**（含代码注释、规则、README、提交说明）；对齐行为只写 Kasa 自身类名、Figma node、接口 path，不写外部参考项目名。
+- 交互按钮使用 Guarded 系列（默认 **1 秒**内忽略重复点击；异步未完成加锁）。
+- 优先 `GuardedInkWell` / `GuardedTap` / `GuardedElevatedButton`。
 
 ## 网络 / Mock
 
-- Mock / Real 切换：`--dart-define=NETWORK_MODE=mock` 或 `MockConfig` 按功能开关。
-- 网络层结构对齐 Active Loan：`ApiClient` + `ApiConfig` + 按域 `*Api` + Riverpod providers。
-- **API 混淆**：见 `api-obfuscation.mdc` — 业务判断用 `code`，提交用接口 `apiKey`。
+- Mock 与 Real 用 `--dart-define` 或配置开关，**release 禁止带 Mock 入口**。
+- 结构：`ApiClient` + `ApiConfig` + 模块 `*_api.dart`。
+- **仅当后端混淆 path/key 时**启用 `api-obfuscation.md`。
 
-## Android（Dart 侧须知）
+## Android（Dart 侧）
 
-- `minSdk` **24**，`targetSdk` **不低于 36** — 详见 `android-conventions.mdc`。
-- Debug / 测试包使用独立 `applicationId`（如 `com.app.kasaloan.test`），与正式包区分。
+- `minSdk` / `targetSdk` 见 `android-conventions.md`。
+- Debug / 测试包使用独立 `applicationId`（suffix `.test`），与正式包区分。
+
+## 注释
+
+- 不要在新项目仓库写其他产品名（对齐行为只写本项目类名、Figma node、本接口 path）。

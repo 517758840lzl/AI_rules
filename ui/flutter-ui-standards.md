@@ -6,15 +6,11 @@ alwaysApply: true
 
 # Flutter UI 开发总标准
 
-> 适用于 Taka Flash 类借贷 App（375 宽 Figma、孟加拉语/多语言、KYC + 首页 + 借款 + 订单 + 还款）。
-> 与以下规则配套使用，不可单独跳过：
-> - `ui/figma-ui-fidelity.md` — Figma 还原细则
-> - `ui/figma-svg-flutter.md` — SVG 入库清洗
-> - `coding/app-strings.md` — 文案规范
-> - `ui/flutter-ui-tokens.md` — Design Token
-> - `ui/flutter-ui-components.md` — 组件库
-> - `ui/flutter-ui-page-layouts.md` — 页面结构模板
-> - `ui/flutter-ui-delivery-checklist.md` — 交付自检
+> 适用于 375 宽 Figma 的借贷 App（KYC + 钱包首页 + 借款 + 订单 + 还款）。
+> 配套（拷到 `.cursor/rules/` 后按文件名引用）：
+> - `figma-ui-fidelity.md` / `figma-svg-flutter.md` / `figma-design.md`
+> - `app-strings.md` / `flutter-ui-tokens.md` / `flutter-ui-components.md`
+> - `flutter-ui-page-layouts.md` / `flutter-ui-delivery-checklist.md`
 
 ---
 
@@ -208,7 +204,7 @@ figmaSpCrisp(context, value)
 
 ## 13. 每页文档（必须）
 
-复制 `ui/docs-templates/ui-page-doc-template.md` → `docs/ui/<page>.md`，至少包含：
+复制本仓库 `ui/docs-templates/ui-page-doc-template.md` → 新项目 `docs/ui/<page>.md`，至少包含：
 
 - Figma nodeId + 链接
 - 页面结构 ASCII 图
@@ -218,7 +214,7 @@ figmaSpCrisp(context, value)
 - 常见错误（踩坑）
 - 交付 Checklist
 
-权限页完整示例：`ui/docs-templates/permission-declaration-page.md`
+权限页完整示例：本仓库 `ui/docs-templates/permission-declaration-page.md`
 
 ---
 
@@ -255,21 +251,22 @@ lib/shared/widgets/
 
 ```bash
 mkdir -p .cursor/rules
-cp /Users/flynn/Desktop/rules/ui/*.md \
-   /Users/flynn/Desktop/rules/coding/app-strings.md \
-  .cursor/rules/
+# 完整拷贝清单见仓库 NEW-PROJECT.md 或 tooling/scripts/bootstrap-cursor-rules.sh
+cp /Users/flynn/Desktop/rules/ui/*.md .cursor/rules/
 cd .cursor/rules && for f in *.md; do mv "$f" "${f%.md}.mdc"; done
 ```
 
 ### 15.2 改项目专属项
 
-- `figma-design.md`：换 Figma fileKey / 链接
+- `figma-design.md`：换成 **本项目** Figma fileKey / 链接（不要用归档里的旧稿）
 - `app_colors.dart`：从新项目 Figma 提取色板
 - `docs/APP_FLOW.md`：页面清单 + nodeId 索引
 
 ---
 
-## 16. 参考项目（Taka Flash）
+## 16. 参考实现（Taka Flash 仓库路径，不是本规则库）
+
+下面路径在 **`bd_-taka-flash`** 里，新项目按同样职责自建文件，不要假设这些路径已存在。
 
 | 能力 | 路径 |
 |------|------|

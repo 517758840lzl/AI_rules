@@ -1,7 +1,7 @@
 ---
 description: Flutter UI Design Token 规范 — 颜色/间距/字号/圆角/阴影，禁止 magic number
 globs: lib/core/theme/**,lib/**/*.dart
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Design Token 规范

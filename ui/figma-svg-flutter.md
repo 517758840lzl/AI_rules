@@ -1,7 +1,7 @@
 ---
 description: Figma 导出 SVG 与 flutter_svg 兼容性 — 入库前必须清洗
 globs: assets/**/*.svg,lib/**/*.dart
-alwaysApply: true
+alwaysApply: false
 ---
 
 # Figma SVG → flutter_svg

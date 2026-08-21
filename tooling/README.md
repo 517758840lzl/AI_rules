@@ -5,7 +5,7 @@
 | 路径 | 说明 |
 |------|------|
 | `android-device-mirror.md` | scrcpy 真机镜像说明 |
-| `scripts/` | Android 镜像 + flutter run 脚本 |
+| `scripts/` | Android 镜像 + flutter run；**`bootstrap-cursor-rules.sh`** 拷规则到新项目 |
 | `vscode/tasks.android-mirror.json` | VS Code / Cursor Tasks 模板 |
 
 ## 复制到新项目

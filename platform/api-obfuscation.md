@@ -1,13 +1,16 @@
 ---
-description: API 混淆后字段匹配 — 禁止明文 apiKey/path 做业务分支
+description: 仅当后端混淆 path/json key 时启用 — 禁止明文 apiKey 做业务分支
 globs: lib/**/*.dart
-alwaysApply: true
+alwaysApply: false
 ---
 
 # API 字段混淆规范
 
-上线渠道会对 **请求 path**、**Header key**、**jsonParam 的 key** 做混淆。
-**业务字段 `code`（如 `40007` / `40008`）通常不变**，是唯一稳定的业务标识。
+> **新项目默认不要拷贝本文件。** 仅当后端对 path / Header / json key 做混淆时，拷到 `.cursor/rules/` 并改成 alwaysApply。  
+> 文中 `ApiEndpoints`、订单 `appShowStatusList` 是 **Kasa 示例**，必须换成 **本项目** 的 path 与状态码。
+
+上线渠道若混淆 **请求 path**、**Header key**、**jsonParam 的 key**：
+**业务字段 `code` 通常不变**，作为稳定标识。无混淆时 path 明文写在 `ApiRoutes` 即可。
 
 ## 禁止
 
