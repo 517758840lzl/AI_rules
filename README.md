@@ -1,130 +1,158 @@
-# 借贷 Flutter 项目可复用套件
+# AI_rules — 借贷 Flutter 可复用规则库
 
-从 **Taka Flash**（`bd_-taka-flash`）与既有 **Kasa** 约定整理，给下一个项目快速落地用。
+GitHub: https://github.com/517758840lzl/AI_rules  
+本地（SourceTree）：`/Users/flynn/Desktop/rules`
 
-目标目录：`/Users/flynn/Desktop/rules`
-
----
-
-## 目录结构
-
-| 路径 | 用途 |
-|------|------|
-| `*.md`（根目录） | Cursor Agent 规则 / 工程约定（带 YAML frontmatter，可当 `.mdc` 用） |
-| `scripts/` | Android 真机镜像 + `flutter run`（scrcpy，项目无关） |
-| `vscode/` | VS Code / Cursor Tasks 模板 |
-| `docs-templates/` | 可参考的页面实现说明模板（按项目改品牌/Figma node） |
-| `flutter-ui-*.md` | **Flutter UI 标准套件**（总标准 / Token / 组件 / 布局 / 交付清单） |
-| `kasa-*.md` | **Kasa 专用**参考（总结 / 发包流程），新项目按需对照，勿原样当业务规则 |
-| `taka-flash-project-summary.md` | **Taka Flash 专用**阶段总结（身份/加密/KYC/首页/采集），新项目勿原样当业务规则 |
+从 **Taka Flash**、**Kasa** 等工程沉淀，按 **功能分类**，方便 Cursor / SourceTree 管理。
 
 ---
 
-## 下一个项目怎么用
+## 目录结构（按功能）
 
-### 1. Cursor 规则
-
-```bash
-# 在新仓库根目录
-mkdir -p .cursor/rules
-# 复制通用规则（建议改扩展名为 .mdc；也可保持 .md）
-cp /Users/flynn/Desktop/rules/{android-conventions,api-obfuscation,app-strings,figma-design,figma-svg-flutter,figma-ui-fidelity,flutter-ui-standards,flutter-ui-tokens,flutter-ui-components,flutter-ui-page-layouts,flutter-ui-delivery-checklist,ios-adaptation-sop,minimal-scoped-changes,project-conventions}.md \
-  .cursor/rules/
-# 可选：统一改成 .mdc
-cd .cursor/rules && for f in *.md; do mv "$f" "${f%.md}.mdc"; done
+```
+rules/
+├── README.md                 ← 你在这里
+│
+├── ui/                       ← UI 设计与 Figma 还原
+│   ├── flutter-ui-standards.md      ★ UI 总入口
+│   ├── flutter-ui-tokens.md
+│   ├── flutter-ui-components.md
+│   ├── flutter-ui-page-layouts.md
+│   ├── flutter-ui-delivery-checklist.md
+│   ├── figma-ui-fidelity.md
+│   ├── figma-svg-flutter.md
+│   ├── figma-design.md
+│   └── docs-templates/
+│
+├── coding/                   ← 编码与修改行为（改 bug、PR 范围）
+│   ├── minimal-scoped-changes.md    ★ 修改范围
+│   ├── project-conventions.md
+│   └── app-strings.md
+│
+├── platform/                 ← Android / iOS / 网络混淆
+│   ├── android-conventions.md
+│   ├── ios-adaptation-sop.md
+│   ├── api-obfuscation.md
+│   └── proguard-rules.pro
+│
+├── tooling/                  ← 脚本与 IDE 任务（非 Agent 规则）
+│   ├── android-device-mirror.md
+│   ├── scripts/
+│   └── vscode/
+│
+└── project-archives/         ← 历史项目总结（参考用，非通用规则）
+    ├── taka-flash-project-summary.md
+    ├── kasa-project-summary.md
+    └── kasa-release-workflow.md
 ```
 
-复制后**按新项目改一版**：
+---
 
-- `project-conventions.md` / `android-conventions.md`：去掉 Kasa 包名、按钮类名等品牌绑定
-- `figma-design.md`：换成新项目 Figma 链接 / node
-- `api-obfuscation.md`：若新项目无 path 混淆，可删或不启用
+## 各分类干什么
 
-**建议始终带上（跨项目通用）：**
+| 目录 | 什么时候看 | 典型场景 |
+|------|------------|----------|
+| **`ui/`** | 做页面、对照 Figma、抽组件 | 新首页、弹窗、KYC 表单 |
+| **`coding/`** | 写/改 Dart 代码、控 PR 范围 | Agent 改 bug、禁止顺手重构 |
+| **`platform/`** | 配 Android/iOS、接混淆 API | 改 applicationId、上 iOS |
+| **`tooling/`** | 真机调试、镜像 | scrcpy、Cursor Tasks |
+| **`project-archives/`** | 查旧项目接口/流程 | 勿当新项目强制规则 |
 
-- `minimal-scoped-changes.md`
-- `app-strings.md`
-- `figma-ui-fidelity.md`
-- `figma-svg-flutter.md`
-- **`flutter-ui-standards.md`**（UI 总标准，入口文档）
-- **`flutter-ui-tokens.md`**
-- **`flutter-ui-components.md`**
-- **`flutter-ui-page-layouts.md`**
-- **`flutter-ui-delivery-checklist.md`**
+---
 
-### 2. Android 真机镜像脚本
+## 新项目：复制到 Cursor
+
+### 方式 A — 按类复制（推荐）
+
+```bash
+cd <新项目根目录>
+mkdir -p .cursor/rules docs/ui
+
+# UI 规则
+cp ~/Desktop/rules/ui/*.md .cursor/rules/
+
+# 编码 / 修改规则
+cp ~/Desktop/rules/coding/*.md .cursor/rules/
+
+# 平台规则（按需）
+cp ~/Desktop/rules/platform/android-conventions.md \
+   ~/Desktop/rules/platform/ios-adaptation-sop.md \
+   .cursor/rules/
+# api-obfuscation.md 无混淆架构可不拷
+
+# 统一 .mdc（可选）
+cd .cursor/rules && for f in *.md; do mv "$f" "${f%.md}.mdc"; done
+
+# UI 页面文档模板
+cp ~/Desktop/rules/ui/docs-templates/ui-page-doc-template.md docs/ui/
+```
+
+### 方式 B — 一键复制常用集
+
+```bash
+mkdir -p .cursor/rules
+cp ~/Desktop/rules/ui/flutter-ui-*.md \
+   ~/Desktop/rules/ui/figma-*.md \
+   ~/Desktop/rules/coding/minimal-scoped-changes.md \
+   ~/Desktop/rules/coding/app-strings.md \
+   ~/Desktop/rules/coding/project-conventions.md \
+  .cursor/rules/
+```
+
+复制后**必改**：
+
+- `ui/figma-design.md` → 新项目 Figma fileKey / 链接
+- `coding/project-conventions.md` → 品牌名、包名
+- `platform/android-conventions.md` → applicationId
+
+---
+
+## 工具脚本
 
 ```bash
 mkdir -p scripts .vscode
-cp /Users/flynn/Desktop/rules/scripts/*.sh scripts/
+cp ~/Desktop/rules/tooling/scripts/*.sh scripts/
 chmod +x scripts/*.sh
-
-# Tasks：若已有 tasks.json，把里面的 tasks 数组合并进去；否则整文件拷贝并改名
-cp /Users/flynn/Desktop/rules/vscode/tasks.android-mirror.json .vscode/tasks.json
-```
-
-脚本假定仓库布局为：
-
-```
-<project>/
-  scripts/
-    android_pick_device.sh
-    android_mirror.sh
-    install_scrcpy_macos.sh
-    run_android_with_mirror.sh
+cp ~/Desktop/rules/tooling/vscode/tasks.android-mirror.json .vscode/tasks.json
 ```
 
 | 命令 | 作用 |
 |------|------|
-| `./scripts/install_scrcpy_macos.sh` | 无 Homebrew 安装 scrcpy |
-| `./scripts/android_mirror.sh` | 只镜像真机 |
-| `./scripts/run_android_with_mirror.sh` | 镜像 + `flutter run`（优先真机） |
-
-### 3. 文档模板
-
-- `docs-templates/permission-declaration-page.md`：权限声明页「顶固定 / 中滚动 / 底吸」布局约定，复制到新项目 `docs/` 后改 Figma node 与资源名。
-- `docs-templates/ui-page-doc-template.md`：**每个页面**的 UI 实现文档模板，复制到 `docs/ui/<page>.md` 后按 Figma 填写。
-
-### 4. UI 标准套件（详细）
-
-| 文件 | 说明 |
-|------|------|
-| `flutter-ui-standards.md` | **总入口**：工作流、分层、禁止项、与 Figma 对齐 |
-| `flutter-ui-tokens.md` | Design Token：颜色 / 间距 / 字号 / 圆角 / 阴影 |
-| `flutter-ui-components.md` | 组件库：三层划分、必用组件、抽取规则 |
-| `flutter-ui-page-layouts.md` | 六类页面布局模板（内页 / Tab / 弹窗 / 表单 / 三段式 / 相机） |
-| `flutter-ui-delivery-checklist.md` | 交付前自检清单（PR 必过） |
-
-与既有规则关系：`figma-ui-fidelity.md` 管 Figma 还原；`figma-svg-flutter.md` 管 SVG；`app-strings.md` 管文案；UI 套件管 **怎么快且准地落地**。
+| `./scripts/install_scrcpy_macos.sh` | 安装 scrcpy |
+| `./scripts/android_mirror.sh` | 真机镜像 |
+| `./scripts/run_android_with_mirror.sh` | 镜像 + flutter run |
 
 ---
 
-## 根目录规则一览
+## SourceTree 使用
 
-| 文件 | 说明 | 新项目 |
-|------|------|--------|
-| `minimal-scoped-changes.md` | 只改用户指定问题 | 直接用 |
-| `app-strings.md` | 文案进 AppStrings，禁止自译 | 直接用 |
-| `figma-ui-fidelity.md` | UI 对照 Figma | 直接用 |
-| `figma-svg-flutter.md` | SVG 清洗再入库 | 直接用 |
-| `flutter-ui-standards.md` | UI 开发总标准（入口） | 直接用 |
-| `flutter-ui-tokens.md` | Design Token 规范 | 直接用 |
-| `flutter-ui-components.md` | 组件库规范 | 直接用 |
-| `flutter-ui-page-layouts.md` | 页面布局模板 | 直接用 |
-| `flutter-ui-delivery-checklist.md` | UI 交付自检 | 直接用 |
-| `figma-design.md` | Figma 索引 | 改链接 |
-| `project-conventions.md` | Dart/Flutter 约定（禁 enum、依赖钉版本等） | 改品牌名 |
-| `android-conventions.md` | minSdk/targetSdk、applicationId | 改 applicationId |
-| `ios-adaptation-sop.md` | Flutter 项目 iOS 适配步骤 SOP | 直接用 |
-| `api-obfuscation.md` | 混淆 path / 字段匹配 | 按架构取舍 |
-| `kasa-project-summary.md` | Kasa 接口级总结 | 仅参考 |
-| `taka-flash-project-summary.md` | Taka Flash 阶段完结总结（配置/加密/KYC/首页/采集） | 仅参考，勿当新项目业务规则 |
-| `kasa-release-workflow.md` | Kasa 发包流程 | 可改编成新项目发包清单 |
+1. 打开本地库：`/Users/flynn/Desktop/rules`
+2. Remote：`origin` → `517758840lzl/AI_rules`
+3. 改规则 → 提交 → Push
+4. 其他机器：`git clone git@github.com:517758840lzl/AI_rules.git`
+
+---
+
+## 规则依赖关系
+
+```
+ui/flutter-ui-standards.md（UI 总入口）
+  ├── ui/figma-ui-fidelity.md
+  ├── ui/figma-svg-flutter.md
+  ├── ui/flutter-ui-tokens.md
+  ├── ui/flutter-ui-components.md
+  ├── ui/flutter-ui-page-layouts.md
+  ├── ui/flutter-ui-delivery-checklist.md
+  └── coding/app-strings.md（文案）
+
+coding/minimal-scoped-changes.md（改代码时与 UI 规则并列生效）
+coding/project-conventions.md
+```
 
 ---
 
 ## 来源
 
-- Scripts / VS Code tasks / 权限页模板：`bd_-taka-flash`
-- 多数 Cursor 约定：Kasa 工程实践沉淀（已在本目录）
-- `ios-adaptation-sop.md`：Easy Moni iOS 适配实践（`easy_moni_new`）
+- UI / 权限页模板 / 脚本：`bd_-taka-flash`
+- 编码约定：Kasa 工程实践
+- iOS SOP：`easy_moni_new`

@@ -8,13 +8,13 @@ alwaysApply: true
 
 > 适用于 Taka Flash 类借贷 App（375 宽 Figma、孟加拉语/多语言、KYC + 首页 + 借款 + 订单 + 还款）。
 > 与以下规则配套使用，不可单独跳过：
-> - `figma-ui-fidelity.md` — Figma 还原细则
-> - `figma-svg-flutter.md` — SVG 入库清洗
-> - `app-strings.md` — 文案规范
-> - `flutter-ui-tokens.md` — Design Token
-> - `flutter-ui-components.md` — 组件库
-> - `flutter-ui-page-layouts.md` — 页面结构模板
-> - `flutter-ui-delivery-checklist.md` — 交付自检
+> - `ui/figma-ui-fidelity.md` — Figma 还原细则
+> - `ui/figma-svg-flutter.md` — SVG 入库清洗
+> - `coding/app-strings.md` — 文案规范
+> - `ui/flutter-ui-tokens.md` — Design Token
+> - `ui/flutter-ui-components.md` — 组件库
+> - `ui/flutter-ui-page-layouts.md` — 页面结构模板
+> - `ui/flutter-ui-delivery-checklist.md` — 交付自检
 
 ---
 
@@ -208,7 +208,7 @@ figmaSpCrisp(context, value)
 
 ## 13. 每页文档（必须）
 
-复制 `docs-templates/ui-page-doc-template.md` → `docs/ui/<page>.md`，至少包含：
+复制 `ui/docs-templates/ui-page-doc-template.md` → `docs/ui/<page>.md`，至少包含：
 
 - Figma nodeId + 链接
 - 页面结构 ASCII 图
@@ -218,7 +218,7 @@ figmaSpCrisp(context, value)
 - 常见错误（踩坑）
 - 交付 Checklist
 
-权限页完整示例：`docs-templates/permission-declaration-page.md`
+权限页完整示例：`ui/docs-templates/permission-declaration-page.md`
 
 ---
 
@@ -255,9 +255,8 @@ lib/shared/widgets/
 
 ```bash
 mkdir -p .cursor/rules
-cp /Users/flynn/Desktop/rules/flutter-ui-*.md \
-       /Users/flynn/Desktop/rules/figma-*.md \
-       /Users/flynn/Desktop/rules/app-strings.md \
+cp /Users/flynn/Desktop/rules/ui/*.md \
+   /Users/flynn/Desktop/rules/coding/app-strings.md \
   .cursor/rules/
 cd .cursor/rules && for f in *.md; do mv "$f" "${f%.md}.mdc"; done
 ```

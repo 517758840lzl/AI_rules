@@ -151,7 +151,7 @@ else
 
 **适用**：权限声明、部分 onboarding
 
-**完整规格见** `docs-templates/permission-declaration-page.md`
+**完整规格见** `ui/docs-templates/permission-declaration-page.md`
 
 ```
 ┌─────────────────────────────┐

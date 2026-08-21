@@ -3,7 +3,7 @@
 > 仓库：`bd_-taka-flash` · 孟加拉现金贷 · 默认 UI **孟加拉语**  
 > 截止：`master` `db6963c`（AES encrypted，2026-08-17），工作区干净、已与远端同步。  
 > 参考实现可看 `active-loan`，但本包接口 path、请求头、渠道、AES key/IV **都是自己的，不能抄 Active 的 key**。  
-> 工程约定见同目录 `minimal-scoped-changes.md`、`app-strings.md`、`android-conventions.md` 等。  
+> 工程约定见 `coding/minimal-scoped-changes.md`、`coding/app-strings.md`、`platform/android-conventions.md` 等。  
 > **本文档是本包专用总结，新项目勿原样当业务规则。**
 
 ---
