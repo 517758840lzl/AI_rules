@@ -1,0 +1,35 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "Android: Install scrcpy (no Homebrew)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/install_scrcpy_macos.sh",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Android: Mirror device (scrcpy)",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/android_mirror.sh",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    },
+    {
+      "label": "Android: Run on device + mirror",
+      "type": "shell",
+      "command": "${workspaceFolder}/scripts/run_android_with_mirror.sh",
+      "problemMatcher": [],
+      "presentation": {
+        "reveal": "always",
+        "panel": "dedicated"
+      }
+    }
+  ]
+}
